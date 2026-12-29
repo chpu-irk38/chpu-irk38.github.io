@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-accent="mono" data-density="comfort">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЧПУ Иркутск — Резка 2×4 м, сани-волокуши из ПНД и топливные баки на заказ</title>
+<meta name="description" content="Частная мастерская ЧПУ в Иркутске (опыт 5+ лет, поле 2×4 м). Сани-волокуши из ПНД 8 мм (от 38 000 ₽), сварные топливные баки и ёмкости (от 74 000 ₽ за 1,5 т), 2D/3D раскрой от 2 500 ₽.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--s:rgba(255,255,255,.04);--sh:rgba(255,255,255,.085);--g:rgba(18,18,23,.95);--b:rgba(255,255,255,.12);--t:#f4f4f6;--m:#9898a2;--a:#fff;--af:#0a0a0c;--gl:rgba(255,255,255,.08);--p:24px;--gap:20px}
+html[data-theme=light]{--bg:#f4f4f6;--s:rgba(0,0,0,.04);--sh:rgba(0,0,0,.08);--g:rgba(255,255,255,.96);--b:rgba(0,0,0,.13);--t:#121215;--m:#5c5c66;--a:#121215;--af:#fff;--gl:rgba(0,0,0,.05)}
+html[data-accent=amber]{--a:#f59e0b;--af:#0a0a0c}
+html[data-accent=ice]{--a:#38bdf8;--af:#0a0a0c}
+html[data-density=compact]{--p:18px;--gap:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;min-height:100vh;overflow-x:hidden;transition:background .2s,color .2s}
+.glow{position:fixed;top:-220px;left:50%;transform:translateX(-50%);width:960px;height:520px;background:radial-gradient(circle,var(--gl) 0%,transparent 70%);pointer-events:none;z-index:0}
+html.no-glow .glow{display:none!important}
+html.no-anim *{transition:none!important;animation:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:90px 18px 60px;position:relative;z-index:1}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+
+.bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--g);border:1px solid var(--b);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 16px 40px rgba(0,0,0,.45);max-width:calc(100vw - 20px)}
+.bar a,.ibtn,.ppill{color:var(--t);text-decoration:none;font-size:13px;font-weight:500;padding:8px 13px;border-radius:999px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:.15s}
+.bar a:hover,.ibtn:hover,.ppill:hover{background:var(--sh)}
+.ibtn{padding:8px 11px;position:relative;font-size:15px}
+.ibtn.act{background:var(--sh);box-shadow:inset 0 0 0 1px var(--b)}
+.dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--a);display:none}
+.dot.on{display:block}
+.ppill{background:var(--s);border:1px solid var(--b);padding:5px 12px 5px 6px}
+.ava{width:24px;height:24px;border-radius:50%;background:var(--a);color:var(--af);font-size:11px;font-weight:600;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+
+.pop{position:fixed;top:74px;right:max(14px,calc(50vw - 540px));width:350px;max-width:calc(100vw - 28px);z-index:950;background:var(--g);border:1px solid var(--b);border-radius:26px;padding:20px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 28px 70px rgba(0,0,0,.65);display:none}
+.pop.open{display:block;animation:popIn .15s ease}
+@keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--b)}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--b);font-size:13px}
+.prow:last-child{border-bottom:0}
+.pop input[type=checkbox]{width:18px;height:18px;accent-color:var(--a);cursor:pointer}
+
+.csel{position:relative;width:100%;user-select:none}
+.csel.sm{width:auto;min-width:130px}
+.csel-btn{width:100%;padding:11px 16px;border-radius:999px;border:1px solid var(--b);background:var(--s);color:var(--t);font:inherit;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;transition:.15s}
+.csel.sm .csel-btn{padding:6px 13px;font-size:12px}
+.csel-btn:hover,.csel.open .csel-btn{background:var(--sh);border-color:var(--a)}
+.csel-arr{font-size:11px;color:var(--m);transition:.18s}
+.csel.open .csel-arr{transform:rotate(180deg);color:var(--t)}
+.csel-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:100%;z-index:980;background:var(--g);border:1px solid var(--b);border-radius:22px;padding:6px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 20px 50px rgba(0,0,0,.65);display:none;overflow:hidden}
+.csel.open .csel-menu{display:block;animation:popIn .14s ease}
+.csel-opt{padding:10px 14px;border-radius:16px;font-size:13px;color:var(--t);cursor:pointer;transition:.12s}
+.csel.sm .csel-opt{padding:7px 12px;font-size:12px;border-radius:13px}
+.csel-opt:hover{background:var(--sh)}
+.csel-opt.act{background:var(--a);color:var(--af);font-weight:500}
+
+.mcard{padding:12px 14px;border-radius:18px;border:1px solid var(--b);background:var(--s);margin-bottom:8px;cursor:pointer;transition:.15s}
+.mcard:hover{background:var(--sh)}
+.mcard.unr{border-color:var(--a);background:var(--sh)}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.mbody{display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--b);font-size:13px;color:var(--m);white-space:pre-line;line-height:1.5}
+.mcard.exp .mbody{display:block}
+
+.sec{margin-top:56px}
+.snum{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--m);display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.snum::after{content:"";height:1px;flex:1;background:var(--b)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.03em;margin-bottom:12px}
+h2{font-size:clamp(24px,3.6vw,36px);line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-bottom:20px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:24px;padding:var(--p)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:6px 14px;border-radius:999px;border:1px solid var(--b);background:var(--s);color:var(--m)}
+.badge b{color:var(--t);font-weight:500}
+.btn{width:100%;padding:13px 20px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.16s;border:1px solid transparent}
+.btn-p{background:var(--a);color:var(--af)}
+.btn-p:hover{opacity:.9;transform:translateY(-1px)}
+.btn-g{background:transparent;border-color:var(--b);color:var(--t)}
+.btn-g:hover{background:var(--sh)}
+.g2{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--gap)}
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.cf{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+
+.sbox{position:relative;border-radius:20px;overflow:hidden;background:#111115;aspect-ratio:4/3;border:1px solid var(--b);cursor:zoom-in}
+.sbg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(24px) brightness(.55);transform:scale(1.1)}
+.simg{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block}
+.arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--b);background:var(--g);color:var(--t);cursor:pointer;display:grid;place-items:center}
+.arr.prev{left:12px}.arr.next{right:12px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.th{aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#141418;opacity:.65}
+.th.act,.th:hover{opacity:1;border-color:var(--a)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+
+.prow-p{display:flex;align-items:baseline;gap:12px;margin:12px 0}
+.price{font-size:32px;font-weight:600;letter-spacing:-.02em}
+.oldp{font-size:16px;color:var(--m);text-decoration:line-through}
+.stag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--sh);border:1px solid var(--b)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.spec{padding:10px;border-radius:16px;border:1px solid var(--b);background:var(--s);text-align:center}
+.spec small{display:block;font-size:11px;color:var(--m)}
+.chk{list-style:none;display:grid;gap:7px;margin:12px 0 18px;font-size:14px}
+.chk li::before{content:"✓ ";color:var(--a);font-weight:600}
+
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.fld label{font-size:12px;color:var(--m)}
+input{width:100%;padding:11px 16px;border-radius:999px;border:1px solid var(--b);background:var(--s);color:var(--t);font:inherit;font-size:14px;outline:0}
+input:focus{border-color:var(--a);background:var(--sh)}
+.prevbox{padding:15px;border-radius:18px;border:1px dashed var(--b);background:var(--s);font-size:13px;white-space:pre-line;color:var(--m);margin-bottom:14px}
+.arow{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+
+#profView{display:none}
+body.in-prof #mainView{display:none}
+body.in-prof #profView{display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{padding:8px 15px;border-radius:999px;border:1px solid var(--b);background:var(--s);color:var(--m);font-size:13px;cursor:pointer}
+.tab:hover{background:var(--sh);color:var(--t)}
+.tab.act{background:var(--a);color:var(--af);border-color:var(--a);font-weight:500}
+.pane{display:none}.pane.act{display:block}
+.xpbar{height:8px;border-radius:999px;background:var(--sh);overflow:hidden;margin:10px 0 6px}
+.xpfill{height:100%;background:var(--a);width:0%;transition:.3s}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px;margin-top:14px}
+.ach{padding:13px;border-radius:18px;border:1px solid var(--b);opacity:.45}
+.ach.ok{opacity:1;border-color:var(--a);background:var(--sh)}
+.hitem{padding:13px;border-radius:18px;border:1px solid var(--b);margin-bottom:10px}
+
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);z-index:1000;display:none;place-items:center;padding:18px}
+.mbg.open{display:grid}
+.mmod{background:var(--g);border:1px solid var(--b);border-radius:26px;padding:24px;max-width:420px;width:100%;text-align:center}
+.lbimg{max-width:92vw;max-height:86vh;border-radius:18px;object-fit:contain}
+footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--b)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:16px 0}
+.slink{padding:12px 15px;border-radius:18px;border:1px solid var(--b);background:var(--s);color:var(--t);text-decoration:none;font-size:13px;display:flex;align-items:center;justify-content:space-between}
+.slink:hover{background:var(--sh)}
+@media(max-width:840px){.g2,.c3,.fgrid,.arow{grid-template-columns:1fr}.bar a.hsm{display:none}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<nav class="bar">
+  <a href="#showcase" id="navVit">Сани ПНД</a>
+  <a href="#tanks" class="hsm" id="navTnk">Баки 1,5 т</a>
+  <a href="#formats" class="hsm" id="navSrv">Услуги</a>
+  <a href="#order" id="navOrd">Заказ</a>
+  <button type="button" class="ibtn" id="btnMail" title="Входящие письма">✉<span class="dot" id="mDot"></span></button>
+  <button type="button" class="ibtn" id="btnSet" title="Настройки">⚙</button>
+  <button type="button" class="ppill" id="btnProf"><span class="ava" id="nAva">Ч</span><span id="nLvl">Ур. 0</span></button>
+</nav>
+
+<div class="pop" id="popSet">
+  <div class="phead"><strong>Настройки</strong><button type="button" class="ibtn" style="padding:3px 8px" id="xSet">✕</button></div>
+  <div class="prow">
+    <span>Тема</span>
+    <div class="csel sm" id="ddTheme">
+      <button type="button" class="csel-btn"><span class="csel-val">Тёмная</span><span class="csel-arr">▼</span></button>
+      <div class="csel-menu">
+        <div class="csel-opt act" data-val="dark">Тёмная</div>
+        <div class="csel-opt" data-val="light">Светлая</div>
+      </div>
+    </div>
+  </div>
+  <div class="prow">
+    <span>Акцент</span>
+    <div class="csel sm" id="ddAcc">
+      <button type="button" class="csel-btn"><span class="csel-val">Монохром</span><span class="csel-arr">▼</span></button>
+      <div class="csel-menu">
+        <div class="csel-opt act" data-val="mono">Монохром</div>
+        <div class="csel-opt" data-val="amber">Янтарь</div>
+        <div class="csel-opt" data-val="ice">Лёд</div>
+      </div>
+    </div>
+  </div>
+  <div class="prow">
+    <span>Плотность</span>
+    <div class="csel sm" id="ddDen">
+      <button type="button" class="csel-btn"><span class="csel-val">Комфорт</span><span class="csel-arr">▼</span></button>
+      <div class="csel-menu">
+        <div class="csel-opt act" data-val="comfort">Комфорт</div>
+        <div class="csel-opt" data-val="compact">Компакт</div>
+      </div>
+    </div>
+  </div>
+  <div class="prow"><span>Фоновое свечение</span><input type="checkbox" id="cGlow" checked></div>
+  <div class="prow"><span>Анимации</span><input type="checkbox" id="cAnim" checked></div>
+  <div class="prow"><span>Автозаполнение заказа</span><input type="checkbox" id="cAuto" checked></div>
+</div>
+
+<div class="pop" id="popMail">
+  <div class="phead"><strong>Входящие письма</strong><div style="display:flex;gap:6px"><button type="button" class="tab" style="padding:4px 10px;font-size:11px" id="goMailCab">Кабинет</button><button type="button" class="ibtn" style="padding:3px 8px" id="xMail">✕</button></div></div>
+  <div id="pMailList" style="max-height:280px;overflow-y:auto"></div>
+</div>
+
+<main class="wrap" id="mainView">
+  <header style="margin-bottom:38px">
+    <div class="badge" style="margin-bottom:14px">● Частная мастерская в Иркутске · <b>Опыт 5+ лет · Поле станка 2×4 м</b></div>
+    <h1>Точная <span class="serif">ЧПУ-резка</span>, сани из ПНД и топливные баки на заказ</h1>
+    <p style="color:var(--m);max-width:640px;font-size:15px">Изготавливаем строго под заказ: усиленные сани-волокуши из ПНД 8 мм, сварные баки под дизель и воду, а также 2D/3D-раскрой по чертежам DXF, DWG и ArtCAM.</p>
+  </header>
+
+  <section class="sec" id="showcase">
+    <div class="snum">01 — ВИТРИНА: САНИ-ВОЛОКУШИ</div>
+    <div class="g2">
+      <div>
+        <div class="sbox" id="sBox"><div class="sbg" id="sBg"></div><img class="simg" id="sImg" src="images/sled-1.jpg" alt="Сани-волокуши ПНД ЧПУ Иркутск"><button class="arr prev" type="button" id="sPrev">‹</button><button class="arr next" type="button" id="sNext">›</button></div>
+        <div class="thumbs"><div class="th act" data-sl="0"><img src="images/sled-1.jpg" alt="1"></div><div class="th" data-sl="1"><img src="images/sled-2.jpg" alt="2"></div><div class="th" data-sl="2"><img src="images/sled-3.jpg" alt="3"></div><div class="th" data-sl="3"><img src="images/sled-4.jpg" alt="4"></div></div>
+      </div>
+      <div class="card cf">
+        <div>
+          <div class="badge">• Хит сезона · <b>Под заказ</b></div>
+          <h2 style="margin:12px 0 6px;font-size:26px">Сани-волокуши из <span class="serif">ПНД 8 мм</span></h2>
+          <p style="color:var(--m);font-size:14px">Первичный морозостойкий лист 8 мм в кругу, ручная сборка и ЧПУ-раскрой в Иркутске.</p>
+          <div class="prow-p"><span class="price">от 38 000 ₽</span><span class="oldp">40 000 ₽</span><span class="stag">Выгода 2 000 ₽</span></div>
+          <div class="specs"><div class="spec"><small>Длина</small><strong>1,9 м</strong></div><div class="spec"><small>Ширина</small><strong>70 см</strong></div><div class="spec"><small>Стенка</small><strong>8 мм</strong></div></div>
+          <ul class="chk">
+            <li>Первичный морозостойкий ПНД 8 мм в кругу</li>
+            <li>Стальное дышло с демпферным кольцом по умолчанию</li>
+            <li>Крепление под шар — доп. опция под заказчика</li>
+            <li>Силовая дуга, подрезы и гравировка волка</li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-p" id="pickSled">Заказать сани под изготовление →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tanks">
+    <div class="snum">02 — ВИТРИНА: ТОПЛИВНЫЕ БАКИ И ЁМКОСТИ</div>
+    <div class="g2">
+      <div>
+        <div class="sbox" id="tBox"><div class="sbg" id="tBg"></div><img class="simg" id="tImg" src="images/tank-1.jpg" alt="Сварной топливный бак из ПНД 1,5 тонны"><button class="arr prev" type="button" id="tPrev">‹</button><button class="arr next" type="button" id="tNext">›</button></div>
+        <div class="thumbs"><div class="th tth act" data-tsl="0"><img src="images/tank-1.jpg" alt="1"></div><div class="th tth" data-tsl="1"><img src="images/tank-2.jpg" alt="2"></div><div class="th tth" data-tsl="2"><img src="images/tank-3.jpg" alt="3"></div><div class="th tth" data-tsl="3"><img src="images/tank-4.jpg" alt="4"></div></div>
+      </div>
+      <div class="card cf">
+        <div>
+          <div class="badge">• Сварка пластика · <b>Под заказ</b></div>
+          <h2 style="margin:12px 0 6px;font-size:26px">Топливные баки и <span class="serif">ёмкости</span></h2>
+          <p style="color:var(--m);font-size:14px">Сварные баки под дизельное топливо, а также ёмкости под чистую и серую воду любых габаритов.</p>
+          <div class="prow-p"><span class="price">~74 000 ₽</span><span class="stag">Ориентир за 1,5 тонны</span></div>
+          <div class="specs"><div class="spec"><small>Объём на фото</small><strong>1,5 тонны</strong></div><div class="spec"><small>Размеры</small><strong>Любые</strong></div><div class="spec"><small>Под воду</small><strong>Дешевле</strong></div></div>
+          <ul class="chk">
+            <li>Под дизель, чистую или серую воду — сделаем больше или меньше</li>
+            <li>Первичный листовой ПНД / полипропилен (не ржавеет и не трескается)</li>
+            <li>Вварка горловин, штуцеров, перегородок и креплений по ТЗ</li>
+            <li>Герметичная сварка, опыт работы 5+ лет и гарантия</li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-p" id="pickTankMain">Рассчитать топливный бак / ёмкость →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="formats">
+    <div class="snum">03 — ВСЕ НАПРАВЛЕНИЯ</div>
+    <h2>Что <span class="serif">изготавливаем</span></h2>
+    <div class="c3">
+      <div class="card cf">
+        <div>
+          <div class="badge">• Зима / Техника</div>
+          <h3 style="font-size:20px;margin:12px 0 6px">Сани-волокуши ПНД</h3>
+          <div class="price" style="font-size:25px;margin-bottom:8px">от 38 000 ₽</div>
+          <p style="color:var(--m);font-size:14px">1,9 м × 70 см × 35 см, ПНД 8 мм в кругу, демпферное кольцо в базе, крепление под шар как опция.</p>
+        </div>
+        <button type="button" class="btn btn-p" id="pickSled2">Выбрать сани →</button>
+      </div>
+      <div class="card cf">
+        <div>
+          <div class="badge">• Сварка пластика</div>
+          <h3 style="font-size:20px;margin:12px 0 6px">Топливные баки и ёмкости</h3>
+          <div class="price" style="font-size:25px;margin-bottom:8px">~74 000 ₽ <small style="font-size:13px;color:var(--m)">(1,5 т)</small></div>
+          <p style="color:var(--m);font-size:14px">Сварные баки под дизель любого объёма (больше или меньше 1,5 т), а также ёмкости под чистую и серую воду (дешевле).</p>
+        </div>
+        <button type="button" class="btn btn-g" id="pickTank">Рассчитать бак →</button>
+      </div>
+      <div class="card cf">
+        <div>
+          <div class="badge">• Поле 2×4 м</div>
+          <h3 style="font-size:20px;margin:12px 0 6px">ЧПУ-резка и 3D</h3>
+          <div class="price" style="font-size:25px;margin-bottom:8px">от 2 500 ₽</div>
+          <p style="color:var(--m);font-size:14px">Фанера, дерево, пластик, композит. Файлы DXF, DWG, ArtCAM (макет от 500 ₽). 3D-обработка: 1 200–1 500 ₽/час.</p>
+        </div>
+        <button type="button" class="btn btn-g" id="pickCnc">Заказать резку →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="order">
+    <div class="snum">04 — ОФОРМЛЕНИЕ</div>
+    <h2>Умная <span class="serif">анкета</span> заказа</h2>
+    <div class="card">
+      <div class="badge" style="margin-bottom:16px">● Менеджер подскажет базовый ориентир · <b>+100 XP в кабинет за заявку</b></div>
+      <div class="fgrid">
+        <div class="fld">
+          <label>Направление</label>
+          <div class="csel" id="ddSrv">
+            <button type="button" class="csel-btn"><span class="csel-val">Сани-волокуши ПНД 8 мм (ориентир от 38 000 ₽)</span><span class="csel-arr">▼</span></button>
+            <div class="csel-menu">
+              <div class="csel-opt act" data-val="Сани-волокуши ПНД 8 мм (ориентир от 38 000 ₽)">Сани-волокуши ПНД 8 мм (ориентир от 38 000 ₽)</div>
+              <div class="csel-opt" data-val="Топливный бак / ёмкость (ориентир ~74 000 ₽ за 1,5 т)">Топливный бак / ёмкость (ориентир ~74 000 ₽ за 1,5 т)</div>
+              <div class="csel-opt" data-val="ЧПУ-резка / 3D-фрезеровка (от 2 500 ₽)">ЧПУ-резка / 3D-фрезеровка (от 2 500 ₽)</div>
+            </div>
+          </div>
+        </div>
+        <div class="fld">
+          <label>Материал</label>
+          <div class="csel" id="ddMat">
+            <button type="button" class="csel-btn"><span class="csel-val">ПНД 8 мм / Листовой пластик</span><span class="csel-arr">▼</span></button>
+            <div class="csel-menu">
+              <div class="csel-opt act" data-val="ПНД 8 мм / Листовой пластик">ПНД 8 мм / Листовой пластик</div>
+              <div class="csel-opt" data-val="Полипропилен / ПНД для баков">Полипропилен / ПНД для баков</div>
+              <div class="csel-opt" data-val="Фанера / Дерево">Фанера / Дерево</div>
+              <div class="csel-opt" data-val="Композит">Композит</div>
+            </div>
+          </div>
+        </div>
+        <div class="fld"><label>Ваше имя</label><input id="oName" placeholder="Иван"></div>
+        <div class="fld"><label>Телефон</label><input id="oPhone" placeholder="+7 (900) 000-00-00"></div>
+        <div class="fld"><label>Город / доставка</label><input id="oCity" value="Иркутск (самовывоз Напольная, 385а)"></div>
+        <div class="fld"><label>Размеры, объём или комментарий</label><input id="oNote" placeholder="Например: нужен шар под фаркоп или бак 1000 л"></div>
+      </div>
+      <label style="font-size:12px;color:var(--m);display:block;margin-bottom:6px">Предпросмотр заявки:</label>
+      <div class="prevbox" id="oPrev"></div>
+      <div class="arow">
+        <button type="button" class="btn btn-p" id="subTg">Отправить в Telegram →</button>
+        <button type="button" class="btn btn-g" id="subVk">Отправить в ВК</button>
+        <button type="button" class="btn btn-g" id="subAv">Написать на Авито</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacts">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px">
+      <div>
+        <strong style="font-size:18px">ЧПУ Иркутск</strong>
+        <p style="color:var(--m);font-size:13px;margin-top:4px">Самовывоз: г. Иркутск, ул. Напольная, 385а (визит строго по согласованию с менеджером)</p>
+        <p style="color:var(--m);font-size:13px;margin-top:2px">Оплата: предоплата на материалы, расчёт наличными (пластик можно по счёту без НДС) · Гарантия и сроки индивидуально</p>
+      </div>
+      <span class="badge">г. Иркутск · Доставка по РФ</span>
+    </div>
+    <div class="sgrid">
+      <a class="slink" href="https://t.me/Chpu_rezka38" target="_blank" rel="noopener"><span>Telegram (Менеджер)</span><span>↗</span></a>
+      <a class="slink" href="https://t.me/rezka_chpu38IRK" target="_blank" rel="noopener"><span>Telegram-канал</span><span>↗</span></a>
+      <a class="slink" href="https://vk.com/chpu_irk38" target="_blank" rel="noopener"><span>ВКонтакте</span><span>↗</span></a>
+      <a class="slink" href="https://ok.ru/profile/909994715883" target="_blank" rel="noopener"><span>Одноклассники</span><span>↗</span></a>
+      <a class="slink" href="https://www.avito.ru/user/5c36e21c62f0b0bd1ca30f7275494c44/profile" target="_blank" rel="noopener"><span>Авито</span><span>↗</span></a>
+      <a class="slink" href="https://www.pinterest.com/chpu_rezka38IRK" target="_blank" rel="noopener"><span>Pinterest</span><span>↗</span></a>
+    </div>
+  </footer>
+</main>
+
+<section class="wrap" id="profView">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+    <button type="button" class="btn btn-g" style="width:auto;padding:9px 16px" id="btnBackMain">← Вернуться на витрину</button>
+    <span class="badge" id="pBadge">Гость мастерской</span>
+  </div>
+  <div class="card" style="margin-bottom:18px">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <label style="cursor:pointer" title="Загрузить аватар"><div class="ava" id="bAva" style="width:64px;height:64px;font-size:22px">Ч</div><input type="file" accept="image/*" id="avaIn" style="display:none"></label>
+      <div style="flex:1;min-width:210px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:22px" id="pTitle">Личный кабинет</h2><strong id="pXp">0 XP · Ур. 0</strong></div>
+        <div class="xpbar"><div class="xpfill" id="xpFill"></div></div>
+        <small style="color:var(--m)" id="xpNext">До следующего уровня: 100 XP</small>
+      </div>
+    </div>
+  </div>
+  <div class="tabs" id="tabBar">
+    <button type="button" class="tab act" data-tab="info">Профиль и доставка</button>
+    <button type="button" class="tab" data-tab="orders">История заказов</button>
+    <button type="button" class="tab" data-tab="mail">Входящие письма</button>
+  </div>
+  <div class="pane act" id="pane-info">
+    <div class="card">
+      <h3 style="margin-bottom:12px">Профиль и автозаполнение</h3>
+      <div class="fgrid">
+        <div class="fld"><label>Имя *</label><input id="pName" placeholder="Ваше имя"></div>
+        <div class="fld"><label>Email *</label><input id="pEmail" type="email" placeholder="name@mail.ru"></div>
+        <div class="fld"><label>Телефон</label><input id="pPhone" placeholder="+7 (900) 000-00-00"></div>
+        <div class="fld"><label>Город доставки</label><input id="pCity" value="Иркутск"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-p" style="width:auto" id="btnSave">Сохранить (+100 XP)</button>
+        <button type="button" class="btn btn-g" style="width:auto" id="btnExp">Скачать бэкап JSON</button>
+        <label class="btn btn-g" style="width:auto;cursor:pointer">Загрузить JSON<input type="file" accept=".json" id="impIn" style="display:none"></label>
+      </div>
+      <h4 style="margin-top:18px">Достижения цеха</h4>
+      <div class="agrid" id="aGrid"></div>
+    </div>
+  </div>
+  <div class="pane" id="pane-orders"><div class="card"><h3 style="margin-bottom:10px">Ваши заявки</h3><div id="hList"></div></div></div>
+  <div class="pane" id="pane-mail"><div class="card"><h3 style="margin-bottom:10px">Почтовый ящик (нажмите на письмо, чтобы открыть)</h3><div id="mList"></div></div></div>
+</section>
+
+<div class="mbg" id="vkMod">
+  <div class="mmod">
+    <h3 style="margin-bottom:8px">Текст заявки скопирован</h3>
+    <p style="color:var(--m);font-size:14px;margin-bottom:16px">Анкета уже в буфере обмена — просто нажмите «Вставить» в диалоге ВК.</p>
+    <a class="btn btn-p" id="vkGoBtn" href="https://vk.me/chpu_irk38" target="_blank" rel="noopener">Открыть диалог ВК →</a>
+  </div>
+</div>
+
+<div class="mbg" id="lbMod"><img class="lbimg" id="lbImg" src="" alt="Просмотр"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var SL=['images/sled-1.jpg','images/sled-2.jpg','images/sled-3.jpg','images/sled-4.jpg'],cs=0;
+  var TL=['images/tank-1.jpg','images/tank-2.jpg','images/tank-3.jpg','images/tank-4.jpg'],ct=0;
+  function $(id){return document.getElementById(id);}
+  function defS(){
+    return{user:{name:'',email:'',phone:'',city:'Иркутск',avatar:'',reg:false},xp:0,orders:[],mails:[{id:1,title:'Добро пожаловать в «ЧПУ Иркутск»',body:'Здравствуйте! В нашей мастерской сани из ПНД 8 мм (от 38 000 ₽), сварные баки (от 74 000 ₽ за 1,5 т) и резка по чертежам (от 2 500 ₽) изготавливаются строго под заказ.\n\nОформите заявку в анкете — менеджер подскажет базовый ориентир стоимости и передаст заказ в цех.',date:'Сегодня',read:false,open:false}],cfg:{theme:'dark',accent:'mono',density:'comfort',glow:true,anim:true,auto:true}};
+  }
+  var S=defS();
+  try{
+    var r=localStorage.getItem('chpu_irk_v8');
+    if(r){var p=JSON.parse(r);if(p&&typeof p==='object'){if(p.user)S.user=Object.assign(S.user,p.user);if(p.cfg)S.cfg=Object.assign(S.cfg,p.cfg);S.xp=+p.xp||0;if(Array.isArray(p.orders))S.orders=p.orders;if(Array.isArray(p.mails)&&p.mails.length)S.mails=p.mails;}}
+  }catch(e){}
+
+  function save(){try{localStorage.setItem('chpu_irk_v8',JSON.stringify(S));}catch(e){}render();}
+
+  function setSelVal(id,val){
+    var box=$(id);if(!box)return;
+    var opts=box.querySelectorAll('.csel-opt'),lbl=val;
+    for(var i=0;i<opts.length;i++){
+      var match=opts[i].getAttribute('data-val')===val;
+      opts[i].classList.toggle('act',match);
+      if(match)lbl=opts[i].textContent;
+    }
+    box.setAttribute('data-val',val);
+    box.querySelector('.csel-val').textContent=lbl;
+  }
+  function getSelVal(id){return $(id).getAttribute('data-val')||'';}
+  function closeDrops(except){document.querySelectorAll('.csel.open').forEach(function(el){if(el!==except)el.classList.remove('open');});}
+  function bindSel(id,cb){
+    var box=$(id),btn=box.querySelector('.csel-btn'),opts=box.querySelectorAll('.csel-opt');
+    setSelVal(id,opts[0].getAttribute('data-val'));
+    btn.onclick=function(e){e.stopPropagation();var op=box.classList.contains('open');closeDrops(box);box.classList.toggle('open',!op);};
+    for(var i=0;i<opts.length;i++){
+      opts[i].onclick=function(e){e.stopPropagation();var v=this.getAttribute('data-val');setSelVal(id,v);box.classList.remove('open');if(cb)cb(v);};
+    }
+  }
+
+  bindSel('ddTheme',function(v){S.cfg.theme=v;save();});
+  bindSel('ddAcc',function(v){S.cfg.accent=v;save();});
+  bindSel('ddDen',function(v){S.cfg.density=v;save();});
+  bindSel('ddSrv',function(){updPrev();});
+  bindSel('ddMat',function(){updPrev();});
+
+  function setSl(i){
+    cs=(i+4)%4;$('sImg').src=SL[cs];$('sBg').style.backgroundImage="url('"+SL[cs]+"')";
+    document.querySelectorAll('.th:not(.tth)').forEach(function(t,k){t.classList.toggle('act',k===cs);});
+  }
+  function setTl(i){
+    ct=(i+4)%4;$('tImg').src=TL[ct];$('tBg').style.backgroundImage="url('"+TL[ct]+"')";
+    document.querySelectorAll('.tth').forEach(function(t,k){t.classList.toggle('act',k===ct);});
+  }
+  function closePop(){$('popSet').classList.remove('open');$('popMail').classList.remove('open');$('btnSet').classList.remove('act');$('btnMail').classList.remove('act');closeDrops();}
+  function togglePop(pop,btn){var was=pop.classList.contains('open');closePop();if(!was){pop.classList.add('open');btn.classList.add('act');}}
+  function goMain(){closePop();document.body.classList.remove('in-prof');}
+  function goProf(tab){closePop();document.body.classList.add('in-prof');if(tab)swTab(tab);}
+  function swTab(n){
+    document.querySelectorAll('#tabBar .tab').forEach(function(t){t.classList.toggle('act',t.getAttribute('data-tab')===n);});
+    document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('act',p.id==='pane-'+n);});
+  }
+  function oTxt(){
+    return 'Здравствуйте! Заявка в «ЧПУ Иркутск» (под заказ):\n• Направление: '+getSelVal('ddSrv')+'\n• Материал: '+getSelVal('ddMat')+'\n• Имя: '+($('oName').value.trim()||'Не указано')+'\n• Телефон: '+($('oPhone').value.trim()||'Не указан')+'\n• Город: '+($('oCity').value.trim()||'Иркутск')+'\n• Комментарий: '+($('oNote').value.trim()||'Базовая комплектация');
+  }
+  function updPrev(){$('oPrev').textContent=oTxt();}
+  function addXp(pts,t,b){
+    S.xp+=pts;
+    S.mails.unshift({id:Date.now(),title:t,body:b||('Начислено '+pts+' XP. Баланс: '+S.xp+' XP.'),date:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),read:false,open:false});
+    save();
+  }
+  function subOrd(ch){
+    var txt=oTxt();try{navigator.clipboard.writeText(txt);}catch(e){}
+    S.orders.unshift({id:Date.now(),date:new Date().toLocaleString('ru-RU'),service:getSelVal('ddSrv'),material:getSelVal('ddMat'),city:$('oCity').value,note:$('oNote').value});
+    addXp(100,'Оформлена заявка (+100 XP)','Ваша заявка:\n'+txt);
+    if(ch==='tg')window.open('https://t.me/Chpu_rezka38?text='+encodeURIComponent(txt),'_blank');
+    else if(ch==='vk')$('vkMod').classList.add('open');
+    else window.open('https://www.avito.ru/user/5c36e21c62f0b0bd1ca30f7275494c44/profile','_blank');
+  }
+  function renderMails(){
+    var unr=false,h='';
+    for(var i=0;i<S.mails.length;i++){
+      var m=S.mails[i];if(!m.read)unr=true;
+      h+='<div class="mcard '+(m.read?'':'unr')+' '+(m.open?'exp':'')+'" data-mi="'+i+'"><div class="mtop"><strong>'+(m.read?'':'● ')+m.title+'</strong><small style="color:var(--m);white-space:nowrap">'+m.date+' '+(m.open?'▲':'▼')+'</small></div><div class="mbody">'+m.body+'</div></div>';
+    }
+    $('mDot').classList.toggle('on',unr);$('pMailList').innerHTML=h;$('mList').innerHTML=h;
+  }
+  function render(){
+    var rt=document.documentElement;
+    rt.setAttribute('data-theme',S.cfg.theme);rt.setAttribute('data-accent',S.cfg.accent);rt.setAttribute('data-density',S.cfg.density);
+    rt.classList.toggle('no-glow',!S.cfg.glow);rt.classList.toggle('no-anim',!S.cfg.anim);
+    setSelVal('ddTheme',S.cfg.theme);setSelVal('ddAcc',S.cfg.accent);setSelVal('ddDen',S.cfg.density);
+    $('cGlow').checked=S.cfg.glow;$('cAnim').checked=S.cfg.anim;$('cAuto').checked=S.cfg.auto;
+    var lv=Math.floor(S.xp/100),rm=S.xp%100;
+    $('nLvl').textContent='Ур. '+lv;$('pXp').textContent=S.xp+' XP · Ур. '+lv;$('xpFill').style.width=rm+'%';$('xpNext').textContent='До следующего уровня: '+(100-rm)+' XP';
+    $('pTitle').textContent=S.user.name||'Личный кабинет';$('pBadge').textContent=S.user.reg?('Резидент цеха · Ур. '+lv):'Гость мастерской';
+    ['nAva','bAva'].forEach(function(id){var el=$(id);if(S.user.avatar)el.innerHTML='<img src="'+S.user.avatar+'" style="width:100%;height:100%;object-fit:cover">';else el.textContent=(S.user.name||'Ч')[0].toUpperCase();});
+    $('pName').value=S.user.name;$('pEmail').value=S.user.email;$('pPhone').value=S.user.phone;$('pCity').value=S.user.city||'Иркутск';
+    if(S.cfg.auto&&S.user.reg){if(!$('oName').value)$('oName').value=S.user.name;if(!$('oPhone').value)$('oPhone').value=S.user.phone;if(S.user.city)$('oCity').value=S.user.city;}
+    updPrev();renderMails();
+    $('hList').innerHTML=S.orders.length?S.orders.map(function(o,i){return '<div class="hitem"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+o.service+'</strong><small style="color:var(--m)">'+o.date+'</small></div><p style="font-size:13px;color:var(--m);margin:5px 0 8px">'+o.material+' · '+o.city+'</p><button type="button" class="tab" data-rep="'+i+'">Повторить заказ</button></div>';}).join(''):'<p style="color:var(--m);font-size:13px">Заявок пока нет.</p>';
+    var ac=[{t:'Новичок цеха',d:'Регистрация',ok:S.user.reg},{t:'Первый заказ',d:'1 заявка',ok:S.orders.length>=1},{t:'Дважды в деле',d:'2 заявки',ok:S.orders.length>=2},{t:'Постоянный клиент',d:'3+ заявки',ok:S.orders.length>=3}];
+    $('aGrid').innerHTML=ac.map(function(x){return '<div class="ach '+(x.ok?'ok':'')+'"><strong>'+x.t+'</strong><p style="font-size:12px;color:var(--m);margin-top:3px">'+x.d+'</p></div>';}).join('');
+  }
+
+  $('btnSet').onclick=function(e){e.stopPropagation();togglePop($('popSet'),$('btnSet'));};
+  $('btnMail').onclick=function(e){e.stopPropagation();togglePop($('popMail'),$('btnMail'));};
+  $('xSet').onclick=function(e){e.stopPropagation();closePop();};
+  $('xMail').onclick=function(e){e.stopPropagation();closePop();};
+  $('popSet').onclick=function(e){e.stopPropagation();closeDrops();};
+  $('popMail').onclick=function(e){e.stopPropagation();};
+  $('btnProf').onclick=function(e){e.stopPropagation();goProf();};
+  $('btnBackMain').onclick=function(){goMain();};
+  $('goMailCab').onclick=function(){goProf('mail');};
+  ['navVit','navTnk','navSrv','navOrd'].forEach(function(id){$(id).onclick=function(){goMain();};});
+
+  function onMailClick(e){var c=e.target.closest('.mcard');if(!c)return;var i=+c.getAttribute('data-mi');if(S.mails[i]){S.mails[i].read=true;S.mails[i].open=!S.mails[i].open;save();}}
+  $('pMailList').onclick=onMailClick;$('mList').onclick=onMailClick;
+  $('tabBar').onclick=function(e){var t=e.target.closest('.tab');if(t&&t.getAttribute('data-tab'))swTab(t.getAttribute('data-tab'));};
+  $('hList').onclick=function(e){var r=e.target.closest('[data-rep]');if(!r)return;var o=S.orders[+r.getAttribute('data-rep')];if(o){setSelVal('ddSrv',o.service);setSelVal('ddMat',o.material);$('oCity').value=o.city;$('oNote').value=o.note;goMain();updPrev();$('order').scrollIntoView({behavior:'smooth'});}};
+
+  $('cGlow').onchange=function(){S.cfg.glow=this.checked;save();};
+  $('cAnim').onchange=function(){S.cfg.anim=this.checked;save();};
+  $('cAuto').onchange=function(){S.cfg.auto=this.checked;save();};
+
+  $('sPrev').onclick=function(e){e.stopPropagation();setSl(cs-1);};
+  $('sNext').onclick=function(e){e.stopPropagation();setSl(cs+1);};
+  $('sBox').onclick=function(){$('lbImg').src=SL[cs];$('lbMod').classList.add('open');};
+  document.querySelectorAll('.th:not(.tth)').forEach(function(th){th.onclick=function(){setSl(+this.getAttribute('data-sl'));};});
+
+  $('tPrev').onclick=function(e){e.stopPropagation();setTl(ct-1);};
+  $('tNext').onclick=function(e){e.stopPropagation();setTl(ct+1);};
+  $('tBox').onclick=function(){$('lbImg').src=TL[ct];$('lbMod').classList.add('open');};
+  document.querySelectorAll('.tth').forEach(function(th){th.onclick=function(){setTl(+this.getAttribute('data-tsl'));};});
+
+  function pick(srv,mat){goMain();setSelVal('ddSrv',srv);if(mat)setSelVal('ddMat',mat);updPrev();$('order').scrollIntoView({behavior:'smooth'});}
+  $('pickSled').onclick=function(){pick('Сани-волокуши ПНД 8 мм (ориентир от 38 000 ₽)','ПНД 8 мм / Листовой пластик');};
+  $('pickSled2').onclick=function(){pick('Сани-волокуши ПНД 8 мм (ориентир от 38 000 ₽)','ПНД 8 мм / Листовой пластик');};
+  $('pickTankMain').onclick=function(){pick('Топливный бак / ёмкость (ориентир ~74 000 ₽ за 1,5 т)','Полипропилен / ПНД для баков');};
+  $('pickTank').onclick=function(){pick('Топливный бак / ёмкость (ориентир ~74 000 ₽ за 1,5 т)','Полипропилен / ПНД для баков');};
+  $('pickCnc').onclick=function(){pick('ЧПУ-резка / 3D-фрезеровка (от 2 500 ₽)','Фанера / Дерево');};
+
+  ['oName','oPhone','oCity','oNote'].forEach(function(id){$(id).oninput=updPrev;});
+  $('subTg').onclick=function(){subOrd('tg');};
+  $('subVk').onclick=function(){subOrd('vk');};
+  $('subAv').onclick=function(){subOrd('av');};
+
+  $('btnSave').onclick=function(){
+    var n=$('pName').value.trim(),em=$('pEmail').value.trim();if(!n||!em){alert('Укажите имя и Email');return;}
+    S.user.name=n;S.user.email=em;S.user.phone=$('pPhone').value.trim();S.user.city=$('pCity').value.trim()||'Иркутск';
+    if(!S.user.reg){S.user.reg=true;addXp(100,'Регистрация (+100 XP)','Здравствуйте, '+n+'! Вы зарегистрированы в кабинете «ЧПУ Иркутск» и получили 100 XP.');}
+    else save();
+    alert('Профиль сохранён!');
+  };
+  $('avaIn').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=140;c.height=140;var m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,140,140);S.user.avatar=c.toDataURL('image/jpeg',.85);save();};im.src=e.target.result;};r.readAsDataURL(f);};
+  $('btnExp').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='chpu-irkutsk-profile.json';a.click();};
+  $('impIn').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){try{S=Object.assign(defS(),JSON.parse(e.target.result));save();alert('Профиль загружен');}catch(err){alert('Ошибка файла');}};r.readAsText(f);};
+
+  document.onclick=function(){closePop();};
+  $('vkMod').onclick=function(e){if(e.target===$('vkMod'))$('vkMod').classList.remove('open');};
+  $('vkGoBtn').onclick=function(){$('vkMod').classList.remove('open');};
+  $('lbMod').onclick=function(){$('lbMod').classList.remove('open');};
+  document.onkeydown=function(e){if(e.key==='Escape'){closePop();$('vkMod').classList.remove('open');$('lbMod').classList.remove('open');}};
+
+  setSl(0);setTl(0);render();
+});
+</script>
+</body>
+</html>
