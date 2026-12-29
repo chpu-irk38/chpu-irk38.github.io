@@ -1,572 +1,576 @@
 <!DOCTYPE html>
 <html lang="ru" data-theme="dark" data-accent="mono" data-density="comfort">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ЧПУ Иркутск — Резка и гравировка на заказ | Сани-волокуши из ПНД</title>
-<meta name="description" content="Частная мастерская ЧПУ-резки в Иркутске. Изготовление на заказ: сани-волокуши для снегохода из морозостойкого ПНД (38 000 ₽), 2D/3D фрезеровка пластика, фанеры, дерева, алюминия.">
-<meta name="keywords" content="ЧПУ Иркутск, резка ЧПУ Иркутск, фрезеровка ЧПУ, сани волокуши ПНД купить Иркутск, сани для снегохода, резка фанеры, резка пластика ПНД, резка алюминия, гравировка ЧПУ на заказ">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0a0a0c;--s:rgba(255,255,255,.04);--sh:rgba(255,255,255,.085);--g:rgba(18,18,23,.94);--b:rgba(255,255,255,.12);--t:#f4f4f6;--m:#9898a2;--a:#fff;--af:#0a0a0c;--gl:rgba(255,255,255,.08);--p:26px;--gap:22px}
-html[data-theme=light]{--bg:#f4f4f6;--s:rgba(0,0,0,.04);--sh:rgba(0,0,0,.08);--g:rgba(255,255,255,.95);--b:rgba(0,0,0,.13);--t:#121215;--m:#5c5c66;--a:#121215;--af:#fff;--gl:rgba(0,0,0,.05)}
-html[data-accent=amber]{--a:#f59e0b;--af:#0a0a0c}
-html[data-accent=ice]{--a:#38bdf8;--af:#0a0a0c}
-html[data-density=compact]{--p:18px;--gap:14px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,sans-serif;background:var(--bg);color:var(--t);line-height:1.5;min-height:100vh;overflow-x:hidden;transition:background .2s,color .2s}
-.glow{position:fixed;top:-220px;left:50%;transform:translateX(-50%);width:960px;height:520px;background:radial-gradient(circle,var(--gl) 0%,transparent 70%);pointer-events:none;z-index:0}
-html.no-glow .glow{display:none!important}
-html.no-anim *{transition:none!important;animation:none!important}
-.wrap{max-width:1100px;margin:0 auto;padding:92px 18px 60px;position:relative;z-index:1}
-.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЧПУ Иркутск — Резка 2×4 м, сани-волокуши из ПНД и топливные баки на заказ</title>
+  <meta name="description" content="Частная мастерская в Иркутске (ул. Напольная, 385а). Сани-волокуши из ПНД 8 мм (38 000 ₽), сварные топливные баки и ёмкости, ЧПУ-раскрой и 3D-фрезеровка на поле 2×4 м." />
+  <style>
+    :root {
+      --bg: #09090b;
+      --bg-elev: #111115;
+      --bg-card: rgba(24, 24, 29, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f4f4f6;
+      --text-muted: #a1a1aa;
+      --accent: #ffffff;
+      --accent-fg: #09090b;
+      --glow: rgba(255, 255, 255, 0.08);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --radius: 18px;
+      --pad: 24px;
+      --gap: 20px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
 
-/* Hotbar */
-.bar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:900;display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--g);border:1px solid var(--b);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 16px 40px rgba(0,0,0,.45);max-width:calc(100vw - 20px)}
-.bar a,.ibtn,.ppill{color:var(--t);text-decoration:none;font-size:13px;font-weight:500;padding:8px 13px;border-radius:999px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:.15s}
-.bar a:hover,.ibtn:hover,.ppill:hover{background:var(--sh)}
-.ibtn{padding:8px 11px;position:relative;font-size:15px}
-.ibtn.act{background:var(--sh);box-shadow:inset 0 0 0 1px var(--b)}
-.dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--a);display:none}
-.dot.on{display:block}
-.ppill{background:var(--s);border:1px solid var(--b);padding:5px 12px 5px 6px}
-.ava{width:24px;height:24px;border-radius:50%;background:var(--a);color:var(--af);font-size:11px;font-weight:600;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+    [data-theme="light"] {
+      --bg: #f6f7f9;
+      --bg-elev: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text: #111827;
+      --text-muted: #52525b;
+      --accent: #111827;
+      --accent-fg: #ffffff;
+      --glow: rgba(15, 23, 42, 0.06);
+      --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
 
-/* Glass Popovers */
-.pop{position:fixed;top:74px;right:max(14px,calc(50vw - 540px));width:360px;max-width:calc(100vw - 28px);z-index:950;background:var(--g);border:1px solid var(--b);border-radius:26px;padding:20px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 28px 70px rgba(0,0,0,.65);display:none}
-.pop.open{display:block;animation:popIn .16s ease}
-@keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--b)}
-.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--b);font-size:13px}
-.prow:last-child{border-bottom:0}
-.pop input[type=checkbox]{width:18px;height:18px;accent-color:var(--a);cursor:pointer}
+    [data-accent="amber"] {
+      --accent: #f59e0b;
+      --accent-fg: #09090b;
+      --glow: rgba(245, 158, 11, 0.14);
+    }
 
-/* Custom Rounded Dropdowns (Replaces ugly square native <select>) */
-.csel{position:relative;width:100%;user-select:none}
-.csel.sm{width:auto;min-width:132px}
-.csel-btn{width:100%;padding:11px 16px;border-radius:999px;border:1px solid var(--b);background:var(--s);color:var(--t);font:inherit;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;transition:.15s}
-.csel.sm .csel-btn{padding:6px 13px;font-size:12px}
-.csel-btn:hover,.csel.open .csel-btn{background:var(--sh);border-color:var(--a)}
-.csel-arr{font-size:11px;color:var(--m);transition:.18s}
-.csel.open .csel-arr{transform:rotate(180deg);color:var(--t)}
-.csel-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;min-width:100%;z-index:980;background:var(--g);border:1px solid var(--b);border-radius:20px;padding:6px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 20px 50px rgba(0,0,0,.65);display:none;overflow:hidden}
-.csel.open .csel-menu{display:block;animation:popIn .15s ease}
-.csel-opt{padding:10px 14px;border-radius:14px;font-size:13px;color:var(--t);cursor:pointer;transition:.12s;display:flex;align-items:center;justify-content:space-between}
-.csel.sm .csel-opt{padding:7px 12px;font-size:12px;border-radius:12px}
-.csel-opt:hover{background:var(--sh)}
-.csel-opt.act{background:var(--a);color:var(--af);font-weight:500}
+    [data-accent="ice"] {
+      --accent: #38bdf8;
+      --accent-fg: #09090b;
+      --glow: rgba(56, 189, 248, 0.14);
+    }
 
-/* Mail Cards */
-.mcard{padding:12px 14px;border-radius:18px;border:1px solid var(--b);background:var(--s);margin-bottom:8px;cursor:pointer;transition:.15s}
-.mcard:hover{background:var(--sh)}
-.mcard.unr{border-color:var(--a);background:var(--sh)}
-.mtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
-.mbody{display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--b);font-size:13px;color:var(--m);white-space:pre-line;line-height:1.5}
-.mcard.exp .mbody{display:block}
+    [data-density="compact"] {
+      --pad: 16px;
+      --gap: 14px;
+      --radius: 14px;
+    }
 
-/* Sections & Cards */
-.sec{margin-top:60px}
-.snum{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--m);display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.snum::after{content:"";height:1px;flex:1;background:var(--b)}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.03em;margin-bottom:12px}
-h2{font-size:clamp(25px,3.6vw,38px);line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-bottom:22px}
-.card{background:var(--s);border:1px solid var(--b);border-radius:24px;padding:var(--p)}
-.badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:6px 14px;border-radius:999px;border:1px solid var(--b);background:var(--s);color:var(--m)}
-.badge b{color:var(--t);font-weight:500}
-.btn{width:100%;padding:13px 20px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.18s;border:1px solid transparent}
-.btn-p{background:var(--a);color:var(--af)}
-.btn-p:hover{opacity:.9;transform:translateY(-1px)}
-.btn-g{background:transparent;border-color:var(--b);color:var(--t)}
-.btn-g:hover{background:var(--sh)}
-.g2{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--gap);align-items:stretch}
-.c2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
-.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-.cf{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
 
-/* Slider */
-.sbox{position:relative;border-radius:20px;overflow:hidden;background:#111115;aspect-ratio:4/3;border:1px solid var(--b);cursor:zoom-in}
-.sbg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(24px) brightness(.55);transform:scale(1.1)}
-.simg{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block}
-.arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--b);background:var(--g);color:var(--t);backdrop-filter:blur(12px);cursor:pointer;display:grid;place-items:center}
-.arr.prev{left:12px}.arr.next{right:12px}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-.th{aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#141418;opacity:.65;transition:.15s}
-.th.act,.th:hover{opacity:1;border-color:var(--a)}
-.th img{width:100%;height:100%;object-fit:cover;display:block}
+    .bg-glow {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 460px;
+      background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body.no-glow .bg-glow { display: none; }
+    body.no-anim * { transition: none !important; animation: none !important; }
 
-.prow-p{display:flex;align-items:baseline;gap:12px;margin:14px 0}
-.price{font-size:34px;font-weight:600;letter-spacing:-.02em}
-.oldp{font-size:17px;color:var(--m);text-decoration:line-through}
-.stag{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--sh);border:1px solid var(--b)}
-.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
-.spec{padding:11px;border-radius:16px;border:1px solid var(--b);background:var(--s);text-align:center}
-.spec small{display:block;font-size:11px;color:var(--m)}
-.chk{list-style:none;display:grid;gap:8px;margin:14px 0 20px;font-size:14px}
-.chk li::before{content:"✓ ";color:var(--a);font-weight:600}
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 96px 20px 64px;
+    }
 
-/* Forms */
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.fld label{font-size:12px;color:var(--m)}
-input{width:100%;padding:11px 16px;border-radius:999px;border:1px solid var(--b);background:var(--s);color:var(--t);font:inherit;font-size:14px;outline:0;transition:.15s}
-input:focus{border-color:var(--a);background:var(--sh)}
-.prevbox{padding:16px;border-radius:18px;border:1px dashed var(--b);background:var(--s);font-size:13px;white-space:pre-line;color:var(--m);margin-bottom:14px}
-.arow{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px}
+    /* Floating Capsule Header */
+    .hotbar-wrap {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+    .hotbar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 10px;
+      box-shadow: var(--shadow);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .hotbar a, .hotbar button {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .hotbar a:hover, .hotbar button:hover {
+      color: var(--text);
+      background: rgba(128, 128, 128, 0.12);
+    }
+    .hotbar .brand {
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hotbar .profile-pill {
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+    .hotbar .profile-pill:hover {
+      opacity: 0.9;
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
 
+    /* Typography & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    h1 em, h2 em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .sec-head {
+      margin: 56px 0 22px;
+    }
+    .sec-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: clamp(22px, 3.2vw, 32px);
+      letter-spacing: -0.02em;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--pad);
+      box-shadow: var(--shadow);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--gap);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Showcase Gallery */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--gap);
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .showcase-grid { grid-template-columns: 1fr; }
+    }
+    .gallery-main {
+      position: relative;
+      border-radius: calc(var(--radius) - 4px);
+      overflow: hidden;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-fallback {
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      display: none;
+    }
+    .gallery-nav {
+      position: absolute;
+      inset: auto 12px 12px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .gallery-btn {
+      pointer-events: auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(9, 9, 11, 0.72);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .thumb {
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: var(--bg-elev);
+      cursor: pointer;
+      opacity: 0.65;
+    }
+    .thumb.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Price & Specs */
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .price-now {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .price-old {
+      font-size: 16px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .price-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--ok);
+    }
+    .specs-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .spec-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .spec-box span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .spec-box strong {
+      font-size: 15px;
+    }
+    ul.clean {
+      list-style: none;
+      margin: 14px 0 20px;
+      display: grid;
+      gap: 8px;
+    }
+    ul.clean li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    ul.clean li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+gap: 14px;
+}
+@media (max-width: 700px) {
+.form-grid { grid-template-columns: 1fr; }
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+input, select, textarea {
+width: 100%;
+padding: 11px 14px;
+border-radius: 12px;
+border: 1px solid var(--border-strong);
+background: var(--bg-elev);
+color: var(--text);
+font-size: 14px;
+font-family: inherit;
+}
+textarea { min-height: 86px; resize: vertical; }
+.preview-box {
+margin-top: 16px;
+padding: 14px;
+border-radius: 12px;
+background: var(--bg-elev);
+border: 1px dashed var(--border-strong);
+font-size: 13px;
+white-space: pre-wrap;
+color: var(--text-muted);
+}
+/* Info Strip */
+.info-box {
+margin-top: 16px;
+padding: 14px 16px;
+border-radius: 12px;
+background: var(--bg-elev);
+border-left: 3px solid var(--accent);
+font-size: 13px;
+color: var(--text-muted);
+}
+/* Modals / Drawers */
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.65);
+backdrop-filter: blur(6px);
+z-index: 200;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+background: var(--bg-elev);
+border: 1px solid var(--border-strong);
+border-radius: var(--radius);
+max-width: 560px;
+width: 100%;
+max-height: 88vh;
+overflow-y: auto;
+padding: 22px;
+box-shadow: var(--shadow);
+}
+.modal-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 16px;
+}
+.close-btn {
+background: transparent;
+border: 1px solid var(--border);
+color: var(--text);
+width: 32px;
+height: 32px;
+border-radius: 50%;
+cursor: pointer;
+}
 /* Profile View */
-#profView{display:none}
-body.in-prof #mainView{display:none}
-body.in-prof #profView{display:block}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.tab{padding:8px 15px;border-radius:999px;border:1px solid var(--b);background:var(--s);color:var(--m);font-size:13px;cursor:pointer}
-.tab:hover{background:var(--sh);color:var(--t)}
-.tab.act{background:var(--a);color:var(--af);border-color:var(--a);font-weight:500}
-.pane{display:none}.pane.act{display:block}
-.xpbar{height:8px;border-radius:999px;background:var(--sh);overflow:hidden;margin:10px 0 6px}
-.xpfill{height:100%;background:var(--a);width:0%;transition:.3s}
-.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
-.ach{padding:13px;border-radius:18px;border:1px solid var(--b);opacity:.45}
-.ach.ok{opacity:1;border-color:var(--a);background:var(--sh)}
-.hitem{padding:13px;border-radius:18px;border:1px solid var(--b);margin-bottom:10px}
-.warn{padding:12px 15px;border-radius:18px;border:1px solid var(--b);background:var(--sh);font-size:13px;color:var(--m);margin-bottom:16px;display:none}
+#profileView { display: none; }
+.tabs {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+margin: 16px 0;
+}
+.tab-btn {
+padding: 8px 14px;
+border-radius: 999px;
+border: 1px solid var(--border);
+background: var(--bg-elev);
+color: var(--text-muted);
+font-size: 13px;
+cursor: pointer;
+}
+.tab-btn.active {
+background: var(--accent);
+color: var(--accent-fg);
+border-color: var(--accent);
+font-weight: 600;
+}
+.xp-bar {
+height: 8px;
+border-radius: 999px;
+background: var(--bg-elev);
+overflow: hidden;
+margin: 10px 0 6px;
+border: 1px solid var(--border);
+}
+.xp-fill {
+height: 100%;
+background: var(--accent);
+width: 0%;
+transition: width 0.3s ease;
+}
+/* Footer */
+footer {
+margin-top: 64px;
+padding-top: 28px;
+border-top: 1px solid var(--border);
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 20px;
+font-size: 13px;
+color: var(--text-muted);
+}
+.footer-links {
+display: flex;
+flex-wrap: wrap;
+gap: 14px;
+}
+.footer-links a {
+color: var(--text-muted);
+text-decoration: none;
+}
+.footer-links a:hover { color: var(--text); }
 
-/* Modals */
-.mbg{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);z-index:1000;display:none;place-items:center;padding:18px}
-.mbg.open{display:grid}
-.mmod{background:var(--g);border:1px solid var(--b);border-radius:26px;padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,.65)}
-.lbimg{max-width:92vw;max-height:86vh;border-radius:18px;object-fit:contain}
 
-footer{margin-top:68px;padding-top:28px;border-top:1px solid var(--b)}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:18px 0}
-.slink{padding:13px 15px;border-radius:18px;border:1px solid var(--b);background:var(--s);color:var(--t);text-decoration:none;font-size:13px;display:flex;align-items:center;justify-content:space-between}
-.slink:hover{background:var(--sh)}
-@media(max-width:840px){.g2,.c2,.c3,.fgrid,.arow{grid-template-columns:1fr}.bar a.hsm{display:none}}
-</style>
-</head>
-<body>
-<div class="glow"></div>
 
-<nav class="bar">
-  <a href="#showcase" id="navVit">Витрина</a>
-  <a href="#formats" class="hsm" id="navSrv">Услуги</a>
-  <a href="#order" id="navOrd">Заказ</a>
-  <a href="#contacts" class="hsm" id="navCnt">Контакты</a>
-  <button type="button" class="ibtn" id="btnMail" title="Входящие письма">✉<span class="dot" id="mDot"></span></button>
-  <button type="button" class="ibtn" id="btnSet" title="Настройки">⚙</button>
-  <button type="button" class="ppill" id="btnProf"><span class="ava" id="nAva">Ч</span><span id="nLvl">Ур. 0</span></button>
-</nav>
+ЧПУ Иркутск
+Витрина
+Услуги
+Материалы
+Заказ
+Контакты
+✉
+⚙
+Ч · Ур. 0
 
-<div class="pop" id="popSet">
-  <div class="phead"><strong>Настройки</strong><button type="button" class="ibtn" style="padding:3px 8px" id="xSet">✕</button></div>
-  <div class="prow">
-    <span>Тема</span>
-    <div class="csel sm" id="ddTheme">
-      <button type="button" class="csel-btn"><span class="csel-val">Тёмная</span><span class="csel-arr">▼</span></button>
-      <div class="csel-menu">
-        <div class="csel-opt act" data-val="dark">Тёмная</div>
-        <div class="csel-opt" data-val="light">Светлая</div>
-      </div>
-    </div>
-  </div>
-  <div class="prow">
-    <span>Акцент</span>
-    <div class="csel sm" id="ddAcc">
-      <button type="button" class="csel-btn"><span class="csel-val">Монохром</span><span class="csel-arr">▼</span></button>
-      <div class="csel-menu">
-        <div class="csel-opt act" data-val="mono">Монохром</div>
-        <div class="csel-opt" data-val="amber">Янтарь</div>
-        <div class="csel-opt" data-val="ice">Лёд</div>
-      </div>
-    </div>
-  </div>
-  <div class="prow">
-    <span>Плотность</span>
-    <div class="csel sm" id="ddDen">
-      <button type="button" class="csel-btn"><span class="csel-val">Комфорт</span><span class="csel-arr">▼</span></button>
-      <div class="csel-menu">
-        <div class="csel-opt act" data-val="comfort">Комфорт</div>
-        <div class="csel-opt" data-val="compact">Компакт</div>
-      </div>
-    </div>
-  </div>
-  <div class="prow"><span>Фоновое свечение</span><input type="checkbox" id="cGlow" checked></div>
-  <div class="prow"><span>Анимации</span><input type="checkbox" id="cAnim" checked></div>
-  <div class="prow"><span>Автозаполнение заказа</span><input type="checkbox" id="cAuto" checked></div>
-  <div style="margin-top:10px">
-    <small style="color:var(--m);display:block;margin-bottom:6px">EmailJS (опционально для почты)</small>
-    <input id="ePub" placeholder="Public Key" style="margin-bottom:6px;padding:8px 13px;font-size:12px">
-    <input id="eSrv" placeholder="Service ID" style="margin-bottom:6px;padding:8px 13px;font-size:12px">
-    <input id="eTpl" placeholder="Template ID" style="margin-bottom:8px;padding:8px 13px;font-size:12px">
-    <button type="button" class="btn btn-g" style="padding:8px 12px;font-size:12px" id="btnTest">Тест отправки письма</button>
-  </div>
-</div>
+ Частная мастерская в Иркутске · Готового в наличии нет — строго под заказ
+Точная ЧПУ-резка 2×4 м, сани-волокуши и сварные баки в Иркутске
+Опыт работы более 5 лет. Изготавливаем усиленные сани-волокуши из ПНД 8 мм, герметичные топливные баки под дизель и воду, а также выполняем 2D/3D-фрезеровку по вашим чертежам.
+Оставить заявку менеджеру →
+Позвонить мастеру: 8 924 633-00-70
 
-<div class="pop" id="popMail">
-  <div class="phead"><strong>Входящие письма</strong><div style="display:flex;gap:6px"><button type="button" class="tab" style="padding:4px 10px;font-size:11px" id="goMailCab">Кабинет</button><button type="button" class="ibtn" style="padding:3px 8px" id="xMail">✕</button></div></div>
-  <div id="pMailList" style="max-height:290px;overflow-y:auto"></div>
-</div>
+01 — ВИТРИНА ЦЕХА
+Хит сезона и крупногабаритные изделия
+Фото не найдено по пути images/sled-1.jpg.
 
-<main class="wrap" id="mainView">
-  <header style="margin-bottom:40px">
-    <div class="badge" style="margin-bottom:16px">● Частная мастерская в Иркутске · <b>Готового в наличии нет — строго под заказ</b></div>
-    <h1>Точная <span class="serif">ЧПУ-резка</span> и гравировка в Иркутске</h1>
-    <p style="color:var(--m);max-width:620px;font-size:15px">Изготавливаем детали по чертежам и производим усиленные сани-волокуши из первичного морозостойкого ПНД с доставкой по Иркутску и РФ.</p>
-  </header>
+Загрузите файлы в папку images/ рядом с index.html.
 
-  <section class="sec" id="showcase">
-    <div class="snum">01 — ВИТРИНА</div>
-    <div class="g2">
-      <div>
-        <div class="sbox" id="sBox"><div class="sbg" id="sBg"></div><img class="simg" id="sImg" src="images/sled-1.jpg" alt="Сани-волокуши ПНД ЧПУ Иркутск"><button class="arr prev" type="button" id="sPrev">‹</button><button class="arr next" type="button" id="sNext">›</button></div>
-        <div class="thumbs"><div class="th act" data-sl="0"><img src="images/sled-1.jpg" alt="1"></div><div class="th" data-sl="1"><img src="images/sled-2.jpg" alt="2"></div><div class="th" data-sl="2"><img src="images/sled-3.jpg" alt="3"></div><div class="th" data-sl="3"><img src="images/sled-4.jpg" alt="4"></div></div>
-      </div>
-      <div class="card cf">
-        <div>
-          <div class="badge">• Хит сезона · <b>Под заказ</b></div>
-          <h2 style="margin:12px 0 6px;font-size:27px">Сани-волокуши для снегохода из <span class="serif">ПНД</span></h2>
-          <p style="color:var(--m);font-size:14px">Первичный морозостойкий лист, ручная сборка и ЧПУ-раскрой в Иркутске.</p>
-          <div class="prow-p"><span class="price">38 000 ₽</span><span class="oldp">40 000 ₽</span><span class="stag">Выгода 2 000 ₽</span></div>
-          <div class="specs"><div class="spec"><small>Длина</small><strong>1,9 м</strong></div><div class="spec"><small>Ширина</small><strong>70 см</strong></div><div class="spec"><small>Борт</small><strong>35 см</strong></div></div>
-          <ul class="chk"><li>Усиленное стальное дышло с демпфером</li><li>Силовая дуга-ручка по периметру</li><li>Подрезы на дне для курсовой устойчивости</li><li>Глубокая ЧПУ-гравировка волка на отбойнике</li></ul>
-        </div>
-        <button type="button" class="btn btn-p" id="pickStd1">Заказать сани под изготовление →</button>
-      </div>
-    </div>
-  </section>
 
-  <section class="sec" id="formats">
-    <div class="snum">02 — ВАРИАНТЫ ЗАКАЗА</div>
-    <h2>Два формата <span class="serif">работы</span></h2>
-    <div class="c2">
-      <div class="card cf">
-        <div><div class="badge">• Стандарт · <b>Под заказ</b></div><h3 style="font-size:21px;margin:12px 0 6px">Сани-волокуши ПНД (Стандарт)</h3><div class="price" style="font-size:27px;margin-bottom:10px">38 000 ₽</div><p style="color:var(--m);font-size:14px">Фиксированные габариты 1,9 м × 70 см × 35 см, стальное дышло с демпфером, силовая дуга, подрезы и фирменная гравировка волка.</p></div>
-        <button type="button" class="btn btn-p" id="pickStd2">Оформить стандартные сани →</button>
-      </div>
-      <div class="card cf">
-        <div><div class="badge">• Индивидуально · <b>По чертежам</b></div><h3 style="font-size:21px;margin:12px 0 6px">Резка ЧПУ на заказ</h3><div class="price" style="font-size:27px;margin-bottom:10px">Расчёт по макету</div><p style="color:var(--m);font-size:14px">2D/3D-фрезеровка и гравировка по вашим файлам или эскизам. Любой листовой материал (ПНД, фанера, алюминий), нестандартные размеры и тиражи.</p></div>
-        <button type="button" class="btn btn-g" id="pickInd">Рассчитать индивидуальный заказ →</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="materials">
-    <div class="snum">03 — МАТЕРИАЛЫ</div>
-    <h2>С чем <span class="serif">работаем</span></h2>
-    <div class="c3">
-      <div class="card"><span class="badge">01</span><h3 style="margin:12px 0 6px;font-size:18px">ПНД и инженерные пластики</h3><p style="color:var(--m);font-size:14px">Листовой полиэтилен низкого давления, капролон, фторопласт, оргстекло и акрил для технических задач.</p></div>
-      <div class="card"><span class="badge">02</span><h3 style="margin:12px 0 6px;font-size:18px">Дерево, фанера, МДФ, массив</h3><p style="color:var(--m);font-size:14px">Мебельные заготовки, интерьерный декор, объёмные вывески, накладки и многоразовые трафареты.</p></div>
-      <div class="card"><span class="badge">03</span><h3 style="margin:12px 0 6px;font-size:18px">Мягкие металлы и композиты</h3><p style="color:var(--m);font-size:14px">Точный раскрой и гравировка алюминия, дюрали, латуни и алюминиевых композитных панелей (АКП).</p></div>
-    </div>
-  </section>
-
-  <section class="sec" id="order">
-    <div class="snum">04 — ОФОРМЛЕНИЕ</div>
-    <h2>Умная <span class="serif">анкета</span> заказа</h2>
-    <div class="card">
-      <div class="badge" style="margin-bottom:16px">● Изготовление строго под заказ · <b>+100 XP в кабинет за заявку</b></div>
-      <div class="fgrid">
-        <div class="fld">
-          <label>Формат заказа</label>
-          <div class="csel" id="ddSrv">
-            <button type="button" class="csel-btn"><span class="csel-val">Сани-волокуши ПНД (Стандарт) — 38 000 ₽</span><span class="csel-arr">▼</span></button>
-            <div class="csel-menu">
-              <div class="csel-opt act" data-val="Сани-волокуши ПНД (Стандарт) — 38 000 ₽">Сани-волокуши ПНД (Стандарт) — 38 000 ₽</div>
-              <div class="csel-opt" data-val="Индивидуальная резка ЧПУ (по макету)">Индивидуальная резка ЧПУ (по макету)</div>
-            </div>
-          </div>
-        </div>
-        <div class="fld">
-          <label>Материал</label>
-          <div class="csel" id="ddMat">
-            <button type="button" class="csel-btn"><span class="csel-val">ПНД и инженерные пластики</span><span class="csel-arr">▼</span></button>
-            <div class="csel-menu">
-              <div class="csel-opt act" data-val="ПНД морозостойкий">ПНД и инженерные пластики</div>
-              <div class="csel-opt" data-val="Фанера / МДФ / Массив">Дерево, фанера, МДФ, массив</div>
-              <div class="csel-opt" data-val="Алюминий / Дюраль / Латунь / АКП">Мягкие металлы и композиты</div>
-            </div>
-          </div>
-        </div>
-        <div class="fld"><label>Ваше имя</label><input id="oName" placeholder="Иван"></div>
-        <div class="fld"><label>Телефон</label><input id="oPhone" placeholder="+7 (900) 000-00-00"></div>
-        <div class="fld"><label>Город доставки</label><input id="oCity" value="Иркутск"></div>
-        <div class="fld"><label>Размеры, тираж или комментарий</label><input id="oNote" placeholder="Например: стандарт 1,9 м или чертёж DXF"></div>
-      </div>
-      <label style="font-size:12px;color:var(--m);display:block;margin-bottom:6px">Предпросмотр заявки:</label>
-      <div class="prevbox" id="oPrev"></div>
-      <div class="arow">
-        <button type="button" class="btn btn-p" id="subTg">Отправить в Telegram →</button>
-        <button type="button" class="btn btn-g" id="subVk">Отправить в ВК</button>
-        <button type="button" class="btn btn-g" id="subAv">Написать на Авито</button>
-      </div>
-    </div>
-  </section>
-
-  <footer id="contacts">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-      <div><strong style="font-size:18px">ЧПУ Иркутск</strong><p style="color:var(--m);font-size:13px">Частная мастерская ЧПУ-резки и производства саней-волокуш · Работаем под заказ</p></div>
-      <span class="badge">г. Иркутск · Доставка по РФ</span>
-    </div>
-    <div class="sgrid">
-      <a class="slink" href="https://t.me/Chpu_rezka38" target="_blank" rel="noopener"><span>Telegram (Заказы)</span><span>↗</span></a>
-      <a class="slink" href="https://t.me/rezka_chpu38IRK" target="_blank" rel="noopener"><span>Telegram-канал</span><span>↗</span></a>
-      <a class="slink" href="https://vk.com/chpu_irk38" target="_blank" rel="noopener"><span>ВКонтакте</span><span>↗</span></a>
-      <a class="slink" href="https://www.avito.ru/user/5c36e21c62f0b0bd1ca30f7275494c44/profile" target="_blank" rel="noopener"><span>Авито</span><span>↗</span></a>
-      <a class="slink" href="https://trk.mail.ru/c/h8w211?id=6b312711d94771128a0b3197" target="_blank" rel="noopener"><span>Юла</span><span>↗</span></a>
-      <a class="slink" href="https://www.pinterest.com/chpu_rezka38IRK" target="_blank" rel="noopener"><span>Pinterest</span><span>↗</span></a>
-    </div>
-  </footer>
-</main>
-
-<section class="wrap" id="profView">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px">
-    <button type="button" class="btn btn-g" style="width:auto;padding:9px 16px" id="btnBackMain">← Вернуться на витрину</button>
-    <span class="badge" id="pBadge">Гость мастерской</span>
-  </div>
-  <div class="warn" id="fWarn">Сайт открыт локально с диска (<code>file://</code>). Отправка реальных писем заработает автоматически после выгрузки на GitHub Pages (<code>https://</code>).</div>
-  <div class="card" style="margin-bottom:18px">
-    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-      <label style="cursor:pointer" title="Загрузить аватар"><div class="ava" id="bAva" style="width:64px;height:64px;font-size:22px">Ч</div><input type="file" accept="image/*" id="avaIn" style="display:none"></label>
-      <div style="flex:1;min-width:210px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:22px" id="pTitle">Личный кабинет</h2><strong id="pXp">0 XP · Ур. 0</strong></div>
-        <div class="xpbar"><div class="xpfill" id="xpFill"></div></div>
-        <small style="color:var(--m)" id="xpNext">До следующего уровня: 100 XP</small>
-      </div>
-    </div>
-  </div>
-  <div class="tabs" id="tabBar">
-    <button type="button" class="tab act" data-tab="info">Профиль и доставка</button>
-    <button type="button" class="tab" data-tab="orders">История заказов</button>
-    <button type="button" class="tab" data-tab="mail">Входящие письма</button>
-    <button type="button" class="tab" data-tab="rev">Бонус за отзыв (+150 XP)</button>
-  </div>
-  <div class="pane act" id="pane-info">
-    <div class="card">
-      <h3 style="margin-bottom:12px">Регистрация и автозаполнение</h3>
-      <div class="fgrid">
-        <div class="fld"><label>Имя *</label><input id="pName" placeholder="Ваше имя"></div>
-        <div class="fld"><label>Email *</label><input id="pEmail" type="email" placeholder="name@mail.ru"></div>
-        <div class="fld"><label>Телефон</label><input id="pPhone" placeholder="+7 (900) 000-00-00"></div>
-        <div class="fld"><label>Город доставки</label><input id="pCity" value="Иркутск"></div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button type="button" class="btn btn-p" style="width:auto" id="btnSave">Сохранить (+100 XP)</button>
-        <button type="button" class="btn btn-g" style="width:auto" id="btnExp">Скачать бэкап JSON</button>
-        <label class="btn btn-g" style="width:auto;cursor:pointer">Загрузить JSON<input type="file" accept=".json" id="impIn" style="display:none"></label>
-      </div>
-      <h4 style="margin-top:20px">Достижения цеха</h4>
-      <div class="agrid" id="aGrid"></div>
-    </div>
-  </div>
-  <div class="pane" id="pane-orders"><div class="card"><h3 style="margin-bottom:10px">Ваши заявки</h3><div id="hList"></div></div></div>
-  <div class="pane" id="pane-mail"><div class="card"><h3 style="margin-bottom:10px">Почтовый ящик (нажмите на письмо, чтобы открыть)</h3><div id="mList"></div></div></div>
-  <div class="pane" id="pane-rev">
-    <div class="card">
-      <h3 style="margin-bottom:8px">Проверка скриншота отзыва с Авито (+150 XP)</h3>
-      <p style="color:var(--m);font-size:14px;margin-bottom:12px">Загрузите вертикальный скриншот отзыва с Авито. Система проверит размер кадра и уникальность файла.</p>
-      <input type="file" accept="image/*" id="revIn" style="border-radius:16px">
-      <div id="revSt" style="margin-top:12px;font-size:14px;color:var(--m)"></div>
-    </div>
-  </div>
-</section>
-
-<div class="mbg" id="vkMod">
-  <div class="mmod">
-    <h3 style="margin-bottom:8px">Текст заявки скопирован</h3>
-    <p style="color:var(--m);font-size:14px;margin-bottom:16px">Анкета уже в буфере обмена. Если диалог ВК откроется пустым — просто нажмите «Вставить».</p>
-    <a class="btn btn-p" id="vkGoBtn" href="https://vk.me/chpu_irk38" target="_blank" rel="noopener">Открыть диалог ВК →</a>
-  </div>
-</div>
-
-<div class="mbg" id="lbMod"><img class="lbimg" id="lbImg" src="" alt="Просмотр"></div>
-
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  var SL=['images/sled-1.jpg','images/sled-2.jpg','images/sled-3.jpg','images/sled-4.jpg'],cs=0;
-  function $(id){return document.getElementById(id);}
-  function defS(){
-    return{user:{name:'',email:'',phone:'',city:'Иркутск',avatar:'',reg:false},xp:0,orders:[],mails:[{id:1,title:'Добро пожаловать в «ЧПУ Иркутск»',body:'Здравствуйте! В нашем цехе сани-волокуши из ПНД (38 000 ₽) и детали по чертежам изготавливаются строго под заказ.\n\nЗарегистрируйтесь в кабинете, чтобы получить +100 XP и включить автозаполнение анкеты.',date:'Сегодня',read:false,open:false}],hashes:[],revDone:false,cfg:{theme:'dark',accent:'mono',density:'comfort',glow:true,anim:true,auto:true,ejsPub:'',ejsSrv:'',ejsTpl:''}};
-  }
-  var S=defS();
-  try{
-    var r=localStorage.getItem('chpu_irk_v7');
-    if(r){var p=JSON.parse(r);if(p&&typeof p==='object'){if(p.user)S.user=Object.assign(S.user,p.user);if(p.cfg)S.cfg=Object.assign(S.cfg,p.cfg);S.xp=+p.xp||0;if(Array.isArray(p.orders))S.orders=p.orders;if(Array.isArray(p.mails)&&p.mails.length)S.mails=p.mails;if(Array.isArray(p.hashes))S.hashes=p.hashes;S.revDone=!!p.revDone;}}
-  }catch(e){}
-
-  function save(){try{localStorage.setItem('chpu_irk_v7',JSON.stringify(S));}catch(e){}render();}
-
-  /* Custom Rounded Select Engine */
-  function setSelVal(id,val){
-    var box=$(id);if(!box)return;
-    var opts=box.querySelectorAll('.csel-opt'),lbl=val;
-    for(var i=0;i<opts.length;i++){
-      var match=opts[i].getAttribute('data-val')===val;
-      opts[i].classList.toggle('act',match);
-      if(match)lbl=opts[i].textContent;
-    }
-    box.setAttribute('data-val',val);
-    box.querySelector('.csel-val').textContent=lbl;
-  }
-  function getSelVal(id){return $(id).getAttribute('data-val')||'';}
-  function closeDrops(except){
-    document.querySelectorAll('.csel.open').forEach(function(el){if(el!==except)el.classList.remove('open');});
-  }
-  function bindSel(id,cb){
-    var box=$(id),btn=box.querySelector('.csel-btn'),opts=box.querySelectorAll('.csel-opt');
-    setSelVal(id,opts[0].getAttribute('data-val'));
-    btn.onclick=function(e){e.stopPropagation();var op=box.classList.contains('open');closeDrops(box);box.classList.toggle('open',!op);};
-    for(var i=0;i<opts.length;i++){
-      opts[i].onclick=function(e){
-        e.stopPropagation();
-        var v=this.getAttribute('data-val');
-        setSelVal(id,v);box.classList.remove('open');
-        if(cb)cb(v);
-      };
-    }
-  }
-
-  bindSel('ddTheme',function(v){S.cfg.theme=v;save();});
-  bindSel('ddAcc',function(v){S.cfg.accent=v;save();});
-  bindSel('ddDen',function(v){S.cfg.density=v;save();});
-  bindSel('ddSrv',function(){updPrev();});
-  bindSel('ddMat',function(){updPrev();});
-
-  function setSl(i){
-    cs=(i+4)%4;$('sImg').src=SL[cs];$('sBg').style.backgroundImage="url('"+SL[cs]+"')";
-    document.querySelectorAll('.th').forEach(function(t,k){t.classList.toggle('act',k===cs);});
-  }
-  function closePop(){$('popSet').classList.remove('open');$('popMail').classList.remove('open');$('btnSet').classList.remove('act');$('btnMail').classList.remove('act');closeDrops();}
-  function togglePop(pop,btn){var was=pop.classList.contains('open');closePop();if(!was){pop.classList.add('open');btn.classList.add('act');}}
-  function goMain(){closePop();if(location.hash==='#profile'){try{history.replaceState(null,'',location.pathname);}catch(e){location.hash='';}}document.body.classList.remove('in-prof');}
-  function goProf(tab){closePop();if(location.hash!=='#profile'){try{history.replaceState(null,'','#profile');}catch(e){location.hash='#profile';}}document.body.classList.add('in-prof');if(location.protocol==='file:')$('fWarn').style.display='block';if(tab)swTab(tab);}
-  function swTab(n){
-    document.querySelectorAll('#tabBar .tab').forEach(function(t){t.classList.toggle('act',t.getAttribute('data-tab')===n);});
-    document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('act',p.id==='pane-'+n);});
-  }
-  function oTxt(){
-    return 'Здравствуйте! Заявка в «ЧПУ Иркутск» (под заказ):\n• Услуга: '+getSelVal('ddSrv')+'\n• Материал: '+getSelVal('ddMat')+'\n• Имя: '+($('oName').value.trim()||'Не указано')+'\n• Телефон: '+($('oPhone').value.trim()||'Не указан')+'\n• Город: '+($('oCity').value.trim()||'Иркутск')+'\n• Комментарий: '+($('oNote').value.trim()||'Стандарт');
-  }
-  function updPrev(){$('oPrev').textContent=oTxt();}
-  function addXp(pts,t,b){
-    S.xp+=pts;
-    S.mails.unshift({id:Date.now(),title:t,body:b||('Начислено '+pts+' XP. Баланс: '+S.xp+' XP.'),date:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),read:false,open:false});
-    save();
-  }
-  function sendMail(to,nm,sub,msg){
-    if(location.protocol==='file:'||!to)return;
-    if(S.cfg.ejsPub&&S.cfg.ejsSrv&&S.cfg.ejsTpl){
-      fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:S.cfg.ejsSrv,template_id:S.cfg.ejsTpl,user_id:S.cfg.ejsPub,template_params:{to_email:to,to_name:nm,subject:sub,message:msg}})}).catch(function(){});
-    }else{
-      fetch('https://formsubmit.co/ajax/'+encodeURIComponent(to),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:sub,name:nm,message:msg})}).catch(function(){});
-    }
-  }
-  function subOrd(ch){
-    var txt=oTxt();try{navigator.clipboard.writeText(txt);}catch(e){}
-    S.orders.unshift({id:Date.now(),date:new Date().toLocaleString('ru-RU'),service:getSelVal('ddSrv'),material:getSelVal('ddMat'),city:$('oCity').value,note:$('oNote').value,text:txt});
-    addXp(100,'Оформлена заявка (+100 XP)','Ваша заявка:\n'+txt);
-    if(ch==='tg')window.open('https://t.me/Chpu_rezka38?text='+encodeURIComponent(txt),'_blank');
-    else if(ch==='vk')$('vkMod').classList.add('open');
-    else window.open('https://www.avito.ru/user/5c36e21c62f0b0bd1ca30f7275494c44/profile','_blank');
-  }
-  function renderMails(){
-    var unr=false,h='';
-    for(var i=0;i<S.mails.length;i++){
-      var m=S.mails[i];if(!m.read)unr=true;
-      h+='<div class="mcard '+(m.read?'':'unr')+' '+(m.open?'exp':'')+'" data-mi="'+i+'"><div class="mtop"><strong>'+(m.read?'':'● ')+m.title+'</strong><small style="color:var(--m);white-space:nowrap">'+m.date+' '+(m.open?'▲':'▼')+'</small></div><div class="mbody">'+m.body+'</div></div>';
-    }
-    $('mDot').classList.toggle('on',unr);$('pMailList').innerHTML=h;$('mList').innerHTML=h;
-  }
-  function render(){
-    var rt=document.documentElement;
-    rt.setAttribute('data-theme',S.cfg.theme);rt.setAttribute('data-accent',S.cfg.accent);rt.setAttribute('data-density',S.cfg.density);
-    rt.classList.toggle('no-glow',!S.cfg.glow);rt.classList.toggle('no-anim',!S.cfg.anim);
-    setSelVal('ddTheme',S.cfg.theme);setSelVal('ddAcc',S.cfg.accent);setSelVal('ddDen',S.cfg.density);
-    $('cGlow').checked=S.cfg.glow;$('cAnim').checked=S.cfg.anim;$('cAuto').checked=S.cfg.auto;
-    $('ePub').value=S.cfg.ejsPub;$('eSrv').value=S.cfg.ejsSrv;$('eTpl').value=S.cfg.ejsTpl;
-    var lv=Math.floor(S.xp/100),rm=S.xp%100;
-    $('nLvl').textContent='Ур. '+lv;$('pXp').textContent=S.xp+' XP · Ур. '+lv;$('xpFill').style.width=rm+'%';$('xpNext').textContent='До следующего уровня: '+(100-rm)+' XP';
-    $('pTitle').textContent=S.user.name||'Личный кабинет';$('pBadge').textContent=S.user.reg?('Резидент цеха · Ур. '+lv):'Гость мастерской';
-    ['nAva','bAva'].forEach(function(id){var el=$(id);if(S.user.avatar)el.innerHTML='<img src="'+S.user.avatar+'" style="width:100%;height:100%;object-fit:cover">';else el.textContent=(S.user.name||'Ч')[0].toUpperCase();});
-    $('pName').value=S.user.name;$('pEmail').value=S.user.email;$('pPhone').value=S.user.phone;$('pCity').value=S.user.city||'Иркутск';
-    if(S.cfg.auto&&S.user.reg){if(!$('oName').value)$('oName').value=S.user.name;if(!$('oPhone').value)$('oPhone').value=S.user.phone;if(S.user.city)$('oCity').value=S.user.city;}
-    updPrev();renderMails();
-    $('hList').innerHTML=S.orders.length?S.orders.map(function(o,i){return '<div class="hitem"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+o.service+'</strong><small style="color:var(--m)">'+o.date+'</small></div><p style="font-size:13px;color:var(--m);margin:5px 0 8px">'+o.material+' · '+o.city+'</p><button type="button" class="tab" data-rep="'+i+'">Повторить заказ</button></div>';}).join(''):'<p style="color:var(--m);font-size:13px">Заявок пока нет.</p>';
-    var ac=[{t:'Новичок цеха',d:'Регистрация',ok:S.user.reg},{t:'Первый заказ',d:'1 заявка',ok:S.orders.length>=1},{t:'Дважды в деле',d:'2 заявки',ok:S.orders.length>=2},{t:'Постоянный клиент',d:'3+ заявки',ok:S.orders.length>=3},{t:'Отзыв Авито',d:'Подтверждён',ok:S.revDone}];
-    $('aGrid').innerHTML=ac.map(function(x){return '<div class="ach '+(x.ok?'ok':'')+'"><strong>'+x.t+'</strong><p style="font-size:12px;color:var(--m);margin-top:3px">'+x.d+'</p></div>';}).join('');
-  }
-
-  $('btnSet').onclick=function(e){e.stopPropagation();togglePop($('popSet'),$('btnSet'));};
-  $('btnMail').onclick=function(e){e.stopPropagation();togglePop($('popMail'),$('btnMail'));};
-  $('xSet').onclick=function(e){e.stopPropagation();closePop();};
-  $('xMail').onclick=function(e){e.stopPropagation();closePop();};
-  $('popSet').onclick=function(e){e.stopPropagation();closeDrops();};
-  $('popMail').onclick=function(e){e.stopPropagation();};
-  $('btnProf').onclick=function(e){e.stopPropagation();goProf();};
-  $('btnBackMain').onclick=function(){goMain();};
-  $('goMailCab').onclick=function(){goProf('mail');};
-  ['navVit','navSrv','navOrd','navCnt'].forEach(function(id){$(id).onclick=function(){goMain();};});
-
-  function onMailClick(e){var c=e.target.closest('.mcard');if(!c)return;var i=+c.getAttribute('data-mi');if(S.mails[i]){S.mails[i].read=true;S.mails[i].open=!S.mails[i].open;save();}}
-  $('pMailList').onclick=onMailClick;$('mList').onclick=onMailClick;
-  $('tabBar').onclick=function(e){var t=e.target.closest('.tab');if(t&&t.getAttribute('data-tab'))swTab(t.getAttribute('data-tab'));};
-  $('hList').onclick=function(e){var r=e.target.closest('[data-rep]');if(!r)return;var o=S.orders[+r.getAttribute('data-rep')];if(o){setSelVal('ddSrv',o.service);setSelVal('ddMat',o.material);$('oCity').value=o.city;$('oNote').value=o.note;goMain();updPrev();$('order').scrollIntoView({behavior:'smooth'});}};
-
-  $('cGlow').onchange=function(){S.cfg.glow=this.checked;save();};
-  $('cAnim').onchange=function(){S.cfg.anim=this.checked;save();};
-  $('cAuto').onchange=function(){S.cfg.auto=this.checked;save();};
-  $('ePub').oninput=function(){S.cfg.ejsPub=this.value.trim();save();};
-  $('eSrv').oninput=function(){S.cfg.ejsSrv=this.value.trim();save();};
-  $('eTpl').oninput=function(){S.cfg.ejsTpl=this.value.trim();save();};
-  $('btnTest').onclick=function(){
-    var em=S.user.email||$('pEmail').value.trim();if(!em){alert('Сначала укажите Email в личном кабинете');goProf('info');return;}
-    sendMail(em,S.user.name||'Клиент','Тест почты — ЧПУ Иркутск','Проверка отправки писем из настроек.');addXp(0,'Тест отправки письма','Тестовое письмо отправлено на '+em);alert('Тестовое письмо отправлено на '+em);
-  };
-
-  $('sPrev').onclick=function(e){e.stopPropagation();setSl(cs-1);};
-  $('sNext').onclick=function(e){e.stopPropagation();setSl(cs+1);};
-  $('sBox').onclick=function(){$('lbImg').src=SL[cs];$('lbMod').classList.add('open');};
-  document.querySelectorAll('.th').forEach(function(th){th.onclick=function(){setSl(+this.getAttribute('data-sl'));};});
-  function pickService(v){goMain();setSelVal('ddSrv',v);updPrev();$('order').scrollIntoView({behavior:'smooth'});}
-  $('pickStd1').onclick=function(){pickService('Сани-волокуши ПНД (Стандарт) — 38 000 ₽');};
-  $('pickStd2').onclick=function(){pickService('Сани-волокуши ПНД (Стандарт) — 38 000 ₽');};
-  $('pickInd').onclick=function(){pickService('Индивидуальная резка ЧПУ (по макету)');};
-
-  ['oName','oPhone','oCity','oNote'].forEach(function(id){$(id).oninput=updPrev;});
-  $('subTg').onclick=function(){subOrd('tg');};
-  $('subVk').onclick=function(){subOrd('vk');};
-  $('subAv').onclick=function(){subOrd('av');};
-
-  $('btnSave').onclick=function(){
-    var n=$('pName').value.trim(),em=$('pEmail').value.trim();if(!n||!em){alert('Укажите имя и Email');return;}
-    S.user.name=n;S.user.email=em;S.user.phone=$('pPhone').value.trim();S.user.city=$('pCity').value.trim()||'Иркутск';
-    if(!S.user.reg){S.user.reg=true;addXp(100,'Регистрация (+100 XP)','Здравствуйте, '+n+'! Вы зарегистрированы в кабинете «ЧПУ Иркутск» и получили 100 XP.');sendMail(em,n,'Добро пожаловать в ЧПУ Иркутск!','Здравствуйте, '+n+'! Вы зарегистрированы в личном кабинете мастерской «ЧПУ Иркутск» (+100 XP).');}
-    else save();
-    alert('Профиль сохранён!');
-  };
-  $('avaIn').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=140;c.height=140;var m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,140,140);S.user.avatar=c.toDataURL('image/jpeg',.85);save();};im.src=e.target.result;};r.readAsDataURL(f);};
-  $('btnExp').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='chpu-irkutsk-profile.json';a.click();};
-  $('impIn').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){try{S=Object.assign(defS(),JSON.parse(e.target.result));save();alert('Профиль загружен');}catch(err){alert('Ошибка файла');}};r.readAsText(f);};
-  $('revIn').onchange=async function(){
-    var f=this.files[0],st=$('revSt');if(!f)return;if(S.revDone){st.textContent='Бонус за отзыв уже начислен ранее.';return;}
-    st.textContent='Проверка скриншота...';
-    var b=await f.arrayBuffer(),h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(function(x){return x.toString(16).padStart(2,'0');}).join('');
-    if(S.hashes.indexOf(h)!==-1){st.textContent='Отклонено: этот файл уже загружался.';return;}
-    var u=URL.createObjectURL(f),im=new Image();
-    im.onload=function(){URL.revokeObjectURL(u);if(im.width<320||im.height<520||(im.height/im.width)<1.35){st.textContent='Отклонено: нужен вертикальный скриншот со смартфона.';return;}S.hashes.push(h);S.revDone=true;addXp(150,'Отзыв Авито подтверждён (+150 XP)','Спасибо за отзыв! Начислено +150 XP.');st.textContent='Принято! Начислено +150 XP.';};
-    im.src=u;
-  };
-
-  document.onclick=function(){closePop();};
-  $('vkMod').onclick=function(e){if(e.target===$('vkMod'))$('vkMod').classList.remove('open');};
-  $('vkGoBtn').onclick=function(){$('vkMod').classList.remove('open');};
-  $('lbMod').onclick=function(){$('lbMod').classList.remove('open');};
-  document.onkeydown=function(e){if(e.key==='Escape'){closePop();$('vkMod').classList.remove('open');$('lbMod').classList.remove('open');}};
-  window.onhashchange=function(){location.hash==='#profile'?goProf():goMain();};
-
-  setSl(0);if(location.hash==='#profile')goProf();render();
-});
-</script>
-</body>
-</html>
+‹
+›
